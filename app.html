@@ -828,6 +828,20 @@ html{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100
 /* steady */
 .sdt{position:absolute;left:50%;top:50%;width:22cqmin;height:22cqmin;border-radius:50%;transform:translate(-50%,-50%);border:4px solid #ff4fa3;background:radial-gradient(rgba(255,79,163,.35),rgba(255,79,163,.08));box-shadow:0 0 24px rgba(255,79,163,.5);pointer-events:none}
 .sdt.in{border-color:#3fd17a;background:radial-gradient(rgba(63,209,122,.45),rgba(63,209,122,.1));box-shadow:0 0 30px rgba(63,209,122,.6)}
+
+/* ---------- game full screen: no header or option row, the game takes the whole screen ---------- */
+.fsgo{width:44px;height:44px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--panel);border:1px solid var(--line);color:var(--muted);transition:transform .08s,color .2s}
+.fsgo:active{transform:scale(.92)}
+.fsgo svg{width:20px;height:20px}
+.fsbar{position:fixed;z-index:35;left:0;right:0;top:calc(env(safe-area-inset-top,0px) + 6px);display:flex;justify-content:space-between;padding-inline:max(8px,env(safe-area-inset-left,0px)) max(8px,env(safe-area-inset-right,0px));pointer-events:none}
+.fsb{pointer-events:auto;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(30,16,50,.6);border:1px solid rgba(255,255,255,.16);color:var(--ink);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);opacity:.8;transition:transform .08s,opacity .2s}
+.fsb:active{transform:scale(.9);opacity:1}
+.fsb svg{width:18px;height:18px}
+.gfs .view:not(#v-menu){max-width:none;padding-top:6px}
+.gfs .view:not(#v-menu)>header.top,.gfs .view:not(#v-menu)>.gopts{display:none}
+.gfs .view:not(#v-menu)>.info,.gfs .view:not(#v-menu)>.holder{padding-inline:50px}
+.gfs .view:not(#v-menu)>.prompt{margin-inline:46px;width:auto;max-width:none}
+.gfs .mouth{width:min(100cqw,calc(100cqh*0.5614))}
 @media (max-width:360px){.tiles{grid-auto-columns:calc((100% - 10px) / 2.3)}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
@@ -1409,6 +1423,12 @@ html{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100
   </div></div>
   <div class="controls"><button class="big" id="cmBtn">พร้อม</button></div>
 </section>
+
+<!-- ===== GAME FULL SCREEN ===== -->
+<div class="fsbar" id="fsBar" hidden>
+  <button class="fsb" id="fsBack" aria-label="กลับหน้าเกมทั้งหมด"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <button class="fsb" id="fsExit" aria-label="ออกจากโหมดเต็มจอ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+</div>
 
 <!-- ===== RESULT ===== -->
 <div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mWord">
@@ -2874,7 +2894,7 @@ function route(){
   hideResult();closeSheets();
   document.querySelectorAll('.view').forEach(v=>v.hidden=v.id!=='v-'+id);
   updatePlayersUI();
-  current=id;if(!NET.on)setSeed(null);if(G[id])G[id].init();updatePill();
+  current=id;if(window.gfsPaint)gfsPaint();if(!NET.on)setSeed(null);if(G[id])G[id].init();updatePill();
 }
 function closeSheets(){if(!$('pModal').hidden)closePlayers();$('sModal').hidden=true;$('hModal').hidden=true;$('rModal').hidden=true}
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{actx();if(NET.on){NET.pick(b.dataset.go);return}location.hash=b.dataset.go});
@@ -2981,7 +3001,7 @@ function renderS(){
 }
 $('sPunish').onchange=e=>setPunish(e.target.checked);
 document.querySelectorAll('#sMode button').forEach(b=>b.onclick=()=>{cfg.pmode=b.dataset.m;save();renderS();syncPunish();tone(660,.06,'triangle',.06)});
-const APP_VERSION='1.24';
+const APP_VERSION='1.25';
 // iOS 26 home-screen apps with a see-through status bar get a page that is short by the
 // status-bar height and never draw the strip below it. When that happens the strip
 // already keeps content clear of the home bar, so the extra bottom padding is dropped.
@@ -3260,6 +3280,24 @@ NET.ui();
   const can=(d.fullscreenEnabled||d.webkitFullscreenEnabled)&&(el.requestFullscreen||el.webkitRequestFullscreen);
   if(!can)return;b.hidden=false;
   b.onclick=async()=>{try{if(d.fullscreenElement||d.webkitFullscreenElement){await (d.exitFullscreen||d.webkitExitFullscreen).call(d)}else{await (el.requestFullscreen||el.webkitRequestFullscreen).call(el)}}catch(e){b.hidden=true}};
+})();
+/* game full screen: a toggle in each game's option row hides the header and options so the
+   game fills the screen (and uses the browser's full screen too where it has one). Stays on
+   for every game until turned off from the corner button. */
+(()=>{const d=document,root=d.documentElement,bar=$('fsBar');let on=false,api=false;
+  try{on=localStorage.getItem('hk-gfs')==='1'}catch(e){}
+  const fsEl=()=>d.fullscreenElement||d.webkitFullscreenElement;
+  const canApi=()=>(d.fullscreenEnabled||d.webkitFullscreenEnabled)&&(root.requestFullscreen||root.webkitRequestFullscreen);
+  function paint(){const g=on&&current&&current!=='menu';root.classList.toggle('gfs',!!g);bar.hidden=!g}
+  async function set(v){on=v;try{localStorage.setItem('hk-gfs',v?'1':'0')}catch(e){}paint();tone(v?720:520,.05,'triangle',.05);
+    if(v&&canApi()&&!fsEl()){try{await (root.requestFullscreen||root.webkitRequestFullscreen).call(root);api=true}catch(e){}}
+    else if(!v&&api){api=false;if(fsEl())try{await (d.exitFullscreen||d.webkitExitFullscreen).call(d)}catch(e){}}}
+  d.querySelectorAll('.view .gopts').forEach(g=>{const b=d.createElement('button');b.className='fsgo';b.setAttribute('aria-label','เต็มจอ');b.title='เต็มจอ';b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';b.onclick=()=>set(true);g.appendChild(b)});
+  $('fsExit').onclick=()=>set(false);
+  $('fsBack').onclick=()=>{actx();if(NET.on){NET.back();return}location.hash='menu'};
+  const left=()=>{if(api&&!fsEl()){api=false;if(on)set(false)}};
+  d.addEventListener('fullscreenchange',left);d.addEventListener('webkitfullscreenchange',left);
+  window.gfsPaint=paint;
 })();
 syncPunish();
 updatePlayersUI();
