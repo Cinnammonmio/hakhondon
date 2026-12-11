@@ -843,6 +843,51 @@ html{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100
 .gfs .view:not(#v-menu)>.info,.gfs .view:not(#v-menu)>.holder{padding-inline:50px}
 .gfs .view:not(#v-menu)>.prompt{margin-inline:46px;width:auto;max-width:none}
 .gfs .mouth{width:min(100cqw,calc(100cqh*0.5614))}
+
+/* ---------- stats ---------- */
+.mstat{margin:10px 0 0;font-size:13px;color:var(--muted);text-align:center}
+.stsum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.stsum div{background:var(--panel2);border-radius:16px;padding:10px 6px;text-align:center}
+.stsum b{display:block;font-size:28px;font-weight:700;line-height:1.15;font-variant-numeric:tabular-nums}
+.stsum small{font-size:13px;color:var(--muted)}
+.stsum .c1 b{color:var(--gold)}.stsum .c2 b{color:var(--accent)}
+.sthi{margin:10px 0 0;font-size:14px;color:var(--muted);text-align:center;line-height:1.5}
+.sthi:empty{display:none}
+.sthi b{color:var(--ink);font-weight:500}
+.sttabs{display:flex;gap:4px;padding:4px;border-radius:16px;background:var(--panel2);margin-top:14px}
+.sttabs button{flex:1;min-height:42px;border-radius:12px;font-size:15px;color:var(--muted);transition:background .2s,color .2s}
+.sttabs button.on{background:var(--grad);color:#fff}
+.stbody{display:flex;flex-direction:column;padding-block:8px 4px}
+.stkey{display:flex;justify-content:flex-end;gap:14px;font-size:13px;padding:4px 4px 2px}
+.stkey span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:currentColor}
+.stkey .c1{color:var(--gold)}.stkey .c2{color:var(--accent)}
+.strow{display:flex;gap:10px;align-items:flex-start;padding:11px 4px;border-bottom:1px solid var(--line)}
+.strow:last-child{border-bottom:0}
+.strk{width:22px;flex:none;text-align:center;font-weight:700;color:var(--muted);padding-top:3px;font-variant-numeric:tabular-nums}
+.strow.r1 .strk{color:var(--gold)}
+.stmain{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.stline{display:flex;align-items:baseline;gap:8px}
+.stline b{flex:1;min-width:0;font-size:17px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.stn{display:flex;gap:12px;flex:none;font-size:14px;color:var(--muted)}
+.stn em{font-style:normal;font-size:18px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+.stn em.c1{color:var(--gold)}.stn em.c2{color:var(--accent)}
+.stbar{display:flex;height:8px;border-radius:99px;background:var(--panel2);overflow:hidden}
+.stbar i{display:block;height:100%;min-width:0}
+.stbar .b0{background:var(--grad)}.stbar .b1{background:var(--gold)}.stbar .b2{background:var(--accent)}
+.stmain small{font-size:13px;color:var(--muted);line-height:1.4}
+.stic{width:40px;height:40px;flex:none;border-radius:12px;display:grid;place-items:center;color:var(--c);background:color-mix(in srgb,var(--c) 16%,transparent)}
+.stic svg{width:26px;height:26px}
+.stk{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) 36px;gap:10px;align-items:center;padding:7px 4px;font-size:15px}
+.stk em{font-style:normal;font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+.stnot{font-size:13px;color:var(--muted);margin:12px 4px 0;line-height:1.55}
+.stempty{display:flex;flex-direction:column;align-items:center;gap:6px;padding:26px 0 18px;text-align:center;color:var(--muted)}
+.stempty .mimon{width:84px;height:84px}
+.stempty p{margin:0;font-size:16px;color:var(--ink)}
+.stempty small{font-size:14px;color:var(--muted)}
+.stfoot{position:sticky;bottom:0;display:flex;align-items:center;gap:10px;padding:12px 0 14px;background:var(--panel);border-top:1px solid var(--line);margin-top:auto}
+.stfoot small{flex:1;font-size:13px;color:var(--muted)}
+.stfoot .ghost{min-height:44px;font-size:15px}
+.stfoot .ghost:disabled{opacity:.4}
 @media (max-width:360px){.tiles{grid-auto-columns:calc((100% - 10px) / 2.3)}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
@@ -885,6 +930,7 @@ html{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100
       <div class="brand"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lgB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff5cb4"/><stop offset="1" stop-color="#8b4dff"/></linearGradient></defs><rect width="64" height="64" rx="18" fill="url(#lgB)"/><circle cx="32.00" cy="13.00" r="3.1" fill="#fff" fill-opacity=".32"/><circle cx="46.85" cy="20.15" r="6.2" fill="#fff"/><circle cx="50.52" cy="36.23" r="3.1" fill="#fff" fill-opacity=".32"/><circle cx="40.24" cy="49.12" r="3.1" fill="#fff" fill-opacity=".32"/><circle cx="23.76" cy="49.12" r="3.1" fill="#fff" fill-opacity=".32"/><circle cx="13.48" cy="36.23" r="3.1" fill="#fff" fill-opacity=".32"/><circle cx="17.15" cy="20.15" r="3.1" fill="#fff" fill-opacity=".32"/><line x1="32" y1="32" x2="40.21" y2="25.45" stroke="#fff" stroke-width="4.2" stroke-linecap="round"/><circle cx="32" cy="32" r="4.6" fill="#fff"/></svg><h1 class="wm"><span class="wm1">หาคน<b>โดน</b></span><span class="wm2">เกมวงเพื่อน ลุ้นว่าใครโดน</span></h1></div>
       <button class="hbtn" id="fsBtn" hidden aria-label="เต็มจอ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <button class="hbtn coopbtn" id="coopBtn" hidden aria-label="ห้องออนไลน์"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="9" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="12.5" y="6" width="9" height="15" rx="2" fill="currentColor" opacity=".55"/><path d="M5.5 16h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><i id="coopBadge">1</i></button>
+      <button class="hbtn" id="openStats" aria-label="สถิติ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-8M12 20V5M19 20v-5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
       <button class="hbtn" id="openSettings" aria-label="ตั้งค่า"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M19.4 13.4l1.7 1.3-2 3.5-2-.8c-.5.4-1.1.8-1.8 1l-.3 2.1h-4l-.3-2.1c-.7-.2-1.3-.6-1.8-1l-2 .8-2-3.5 1.7-1.3a7.6 7.6 0 0 1 0-2.8L2.9 9.3l2-3.5 2 .8c.5-.4 1.1-.8 1.8-1L9 3.5h4l.3 2.1c.7.2 1.3.6 1.8 1l2-.8 2 3.5-1.7 1.3a7.6 7.6 0 0 1 0 2.8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></button>
     </div>
     <div class="hello"><button class="mbtn" id="mimonHi" aria-label="มิมอน มาสคอตของแอป"><svg class="mimon " viewBox="0 0 120 120" aria-hidden="true"><use href="#mimon"/></svg></button><div class="bubble"><div class="bline"><b>mimon</b><span id="mimonSay">วันนี้ใครโดน?</span></div>
@@ -1425,6 +1471,18 @@ html{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100
   <div class="controls"><button class="big" id="cmBtn">พร้อม</button></div>
 </section>
 
+<!-- ===== STATS ===== -->
+<div class="modal" id="stModal" hidden role="dialog" aria-modal="true" aria-labelledby="stTitle">
+  <div class="sheet ssheet stsheet">
+    <div class="shead"><h3 id="stTitle">สถิติ</h3><button class="hbtn" id="stClose" aria-label="ปิด">✕</button></div>
+    <div class="stsum" id="stSum"></div>
+    <p class="sthi" id="stHi"></p>
+    <div class="sttabs" role="tablist"><button data-t="people" role="tab">คน</button><button data-t="games" role="tab">เกม</button><button data-t="rand" role="tab">การสุ่ม</button></div>
+    <div class="stbody" id="stBody"></div>
+    <div class="stfoot"><small id="stSince"></small><button class="ghost" id="stReset">ล้างสถิติ</button></div>
+  </div>
+</div>
+
 <!-- ===== GAME FULL SCREEN ===== -->
 <div class="fsbar" id="fsBar" hidden>
   <button class="fsb" id="fsBack" aria-label="กลับหน้าเกมทั้งหมด"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -1439,6 +1497,7 @@ html{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100
     <p id="mWho"></p>
     <div class="owner" id="owner" hidden><small>นิ้วนี้เป็นของใคร?</small><div class="ochips" id="oChips"></div></div>
     <div class="target" id="target"><small id="tLabel">คนรับกรรม</small><div class="rule" id="tRule"></div><svg class="rsushi" id="tSushi" hidden viewBox="0 0 60 44" aria-hidden="true"><rect x="8" y="22" width="44" height="17" rx="8.5" fill="#fbf8f0"/><rect x="8" y="31" width="44" height="8" rx="4" fill="#e6dcc8"/><path d="M4 22Q6 9 22 8L44 7Q57 8 56 20Q55 26 48 26L12 27Q4 27 4 22Z" fill="#ff8a5c"/><path d="M16 9Q12 17 14 26M27 8Q23 17 25 26M38 8Q34 17 36 26M48 9Q45 17 47 25" stroke="#ffd9c4" stroke-width="2.2" fill="none" stroke-linecap="round"/><path class="w1" d="M22 9c0-4 4-6 8-6s7 2 7 5-3 5-7.5 5S22 12 22 9z" fill="#7ccc3c"/><path class="w2" d="M37 11c0-3 3-5 6-5s5 2 5 4-2 4-5.5 4S37 13 37 11z" fill="#7ccc3c"/></svg><div class="bigname" id="tBig">?</div></div>
+    <p class="mstat" id="mStat" hidden></p>
     <div class="mbtns" id="mBtns">
       <button class="big" id="mAgain">เล่นอีกรอบ</button>
       <button class="ghost" id="mMenu">เลือกเกมอื่น</button>
@@ -1670,12 +1729,36 @@ function describe(o,L){
 function setBig(d){$('tRule').textContent=d.rule||'';const su=$('tSushi');su.toggleAttribute('hidden',!d.sushi);if(d.sushi)su.dataset.k=d.sushi;const b=$('tBig'),len=[...d.big].length;b.textContent=d.big;
   b.classList.toggle('mid',len>7&&len<=14);b.classList.toggle('many',len>14)}
 let lastGame=null;
+/* ---------- stats: every finished round, who lost in the game ("โดนในเกม") and who the
+   roulette picked ("สุ่มโดน"), kept in this browser. People are counted by name. ---------- */
+const ST_KEY='hk-stats';
+const stNew=()=>({v:1,since:Date.now(),rounds:0,games:{},people:{},kinds:{people:{},sushi:{}},plain:0,unknown:0});
+let stats=stNew();
+try{const j=JSON.parse(localStorage.getItem(ST_KEY)||'null');if(j&&j.v===1)stats=Object.assign(stNew(),j)}catch(e){}
+function stSave(){try{localStorage.setItem(ST_KEY,JSON.stringify(stats))}catch(e){}}
+const stP=n=>stats.people[n]||(stats.people[n]={lost:0,hit:0,wasabi:0,g:{}});
+function stRecord(res){
+  const gid=NET.on&&NET.game&&NET.game!=='menu'?NET.game:lastGame,now=Date.now();
+  stats.rounds++;
+  if(gid){const g=stats.games[gid]||(stats.games[gid]={n:0,lose:{}});g.n++;g.last=now}
+  if(res.L==null)stats.unknown++;
+  else{const n=name(res.L),p=stP(n);p.lost++;p.last=now;if(gid){p.g[gid]=(p.g[gid]||0)+1;const g=stats.games[gid];g.lose[n]=(g.lose[n]||0)+1}}
+  if(res.plain)stats.plain++;
+  else if(res.win){const sushi=res.mode==='sushi',k=/^(side|pair)[LR]$/.test(res.win.k)?res.win.k.slice(0,-1):res.win.k,b=stats.kinds[sushi?'sushi':'people'];
+    b[k]=(b[k]||0)+1;
+    // "pick": the loser points at someone we don't know, so nobody is counted; "plain" sushi is a free pass
+    const ids=(k==='pick'||(sushi&&k==='plain'))?[]:[...new Set(res.win.ids||[])];
+    ids.forEach(i=>{if(!(i>=0&&i<players))return;const p=stP(name(i));p.hit++;if(sushi)p.wasabi++;p.last=now})}
+  stSave();
+  const p=res.L!=null&&stats.people[name(res.L)];
+  $('mStat').textContent=p?`สถิติของ ${name(res.L)} · โดนในเกม ${p.lost} · สุ่มโดน ${p.hit}`:'';
+}
 function finishResult(){const box=$('target');box.classList.remove('done');void box.offsetWidth;box.classList.add('done');
   tone(660,.12,'triangle',.08);setTimeout(()=>tone(990,.25,'triangle',.08),120);buzz([30,30,60]);flash('#ff5cb4');
   const guest=NET.on&&!NET.host;$('mAgain').disabled=guest;$('mAgain').textContent=guest?'รอหัวห้องกดเล่นต่อ':'เล่นอีกรอบ';$('mMenu').textContent=guest?'ปิด':'เลือกเกมอื่น';
-  $('mBtns').hidden=false;if(!guest)$('mAgain').focus()}
+  $('mStat').hidden=!$('mStat').textContent;$('mBtns').hidden=false;if(!guest)$('mAgain').focus()}
 function openResult(word,who){closeSheets();$('mWord').textContent=word;$('mWho').textContent=who;
-  const tok=++rToken;$('target').classList.remove('done');$('target').hidden=true;$('owner').hidden=true;$('mBtns').hidden=true;$('modal').hidden=false;return tok}
+  const tok=++rToken;$('target').classList.remove('done');$('target').hidden=true;$('owner').hidden=true;$('mBtns').hidden=true;$('mStat').hidden=true;$('modal').hidden=false;return tok}
 function showResult({word,who,loser,again}){
   againFn=again;lastGame=current;
   if(NET.on&&!NET.host){if(NET.resultGen!==NET.playGen)NET.pending={word,who,loser};return} // หัวห้องเป็นคนสุ่มผลแล้วส่งให้ทุกเครื่อง
@@ -1697,6 +1780,7 @@ function decide(L,tok,fallback){
   display(res,tok);
 }
 function display(res,tok){
+  stRecord(res);
   $('target').hidden=false;
   if(res.L==null){$('tLabel').textContent='คนที่โดน';setBig({big:res.big||'?'});finishResult();return}
   const L=res.L;
@@ -2898,7 +2982,7 @@ function route(){
   current=id;if(window.gfsPaint)gfsPaint();if(!NET.on)setSeed(null);if(G[id])G[id].init();updatePill();
   if(id==='menu'&&window.updateIfReady)updateIfReady();
 }
-function closeSheets(){if(!$('pModal').hidden)closePlayers();$('sModal').hidden=true;$('hModal').hidden=true;$('rModal').hidden=true}
+function closeSheets(){if(!$('pModal').hidden)closePlayers();$('sModal').hidden=true;$('hModal').hidden=true;$('rModal').hidden=true;$('stModal').hidden=true}
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{actx();if(NET.on){NET.pick(b.dataset.go);return}location.hash=b.dataset.go});
 document.querySelectorAll('.back').forEach(b=>b.onclick=()=>{if(NET.on){NET.back();return}location.hash='menu'});
 document.querySelectorAll('.helpbtn').forEach(b=>b.onclick=()=>openHelp(current));
@@ -3003,7 +3087,7 @@ function renderS(){
 }
 $('sPunish').onchange=e=>setPunish(e.target.checked);
 document.querySelectorAll('#sMode button').forEach(b=>b.onclick=()=>{cfg.pmode=b.dataset.m;save();renderS();syncPunish();tone(660,.06,'triangle',.06)});
-const APP_VERSION='1.26';
+const APP_VERSION='1.27';
 // iOS 26 home-screen apps with a see-through status bar get a page that is short by the
 // status-bar height and never draw the strip below it. When that happens the strip
 // already keeps content clear of the home bar, so the extra bottom padding is dropped.
@@ -3319,6 +3403,47 @@ NET.ui();
   window.updateIfReady=()=>{if(ready&&safe())go(ready)};
   const vl=$('verLine');vl.classList.add('vcheck');vl.title='แตะเพื่อเช็กเวอร์ชันใหม่';vl.onclick=()=>check(true);
   check();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')check()});
+})();
+/* ---------- stats sheet: people, games, roulette outcomes ---------- */
+(()=>{const m=$('stModal');let tab='people',armed=0;
+  const tileOf=g=>document.querySelector(`.tile[data-go="${g}"]`);
+  const gName=g=>{const t=tileOf(g);return t?t.querySelector('.tn').textContent:g};
+  const MODE={luck:'ลุ้นดวง',skill:'ใช้ฝีมือ',hard:'ยากขึ้น'};
+  const KL={people:Object.fromEntries(POPTS.map(o=>[o.k,o.label])),sushi:Object.fromEntries(SOPTS.map(o=>[o.k,o.label]))};
+  const top=o=>{let b=null;for(const k in o)if(b===null||o[k]>o[b])b=k;return b};
+  const tot=p=>p.lost+p.hit;
+  const empty=()=>`<div class="stempty"><svg class="mimon" viewBox="0 0 120 120" aria-hidden="true"><use href="#mimon"/></svg><p>ยังไม่มีสถิติ</p><small>เล่นจบสักรอบแล้วกลับมาดูนะ</small></div>`;
+  function head(){const P=Object.entries(stats.people),lost=P.reduce((a,[,p])=>a+p.lost,0),hit=P.reduce((a,[,p])=>a+p.hit,0);
+    $('stSum').innerHTML=`<div><b>${stats.rounds}</b><small>รอบที่เล่นจบ</small></div><div class="c1"><b>${lost}</b><small>โดนในเกม</small></div><div class="c2"><b>${hit}</b><small>สุ่มโดน</small></div>`;
+    const worst=P.slice().sort((a,b)=>tot(b[1])-tot(a[1]))[0],hot=top(Object.fromEntries(Object.entries(stats.games).map(([g,v])=>[g,v.n])));
+    $('stHi').innerHTML=[worst&&tot(worst[1])?`ดวงซวยสุด <b>${esc(worst[0])}</b> ${tot(worst[1])} ครั้ง`:'',hot?`เกมฮิต <b>${esc(gName(hot))}</b> ${stats.games[hot].n} รอบ`:''].filter(Boolean).join(' · ')}
+  function people(){const P=Object.entries(stats.people).filter(([,p])=>tot(p)).sort((a,b)=>tot(b[1])-tot(a[1])||b[1].lost-a[1].lost);if(!P.length)return empty();
+    const mx=Math.max(...P.map(([,p])=>tot(p)));
+    return `<div class="stkey"><span class="c1">โดนในเกม</span><span class="c2">สุ่มโดน</span></div>`+P.map(([n,p],i)=>{const tg=top(p.g);
+      return `<div class="strow${i?'':' r1'}"><span class="strk">${i+1}</span><div class="stmain"><div class="stline"><b>${esc(n)}</b><span class="stn"><em class="c1">${p.lost}</em><em class="c2">${p.hit}</em></span></div>
+        <div class="stbar"><i class="b1" style="width:${p.lost/mx*100}%"></i><i class="b2" style="width:${p.hit/mx*100}%"></i></div>
+        <small>${tg?`แพ้บ่อยใน ${esc(gName(tg))} ${p.g[tg]} ครั้ง`:'ยังไม่เคยแพ้ในเกม'}${p.wasabi?` · กินวาซาบิ ${p.wasabi} ครั้ง`:''}</small></div></div>`}).join('')}
+  function games(){const E=Object.entries(stats.games).sort((a,b)=>b[1].n-a[1].n);if(!E.length)return empty();const mx=E[0][1].n;
+    const all=[...new Set([...document.querySelectorAll('.tile[data-go]')].sort((a,b)=>(a.dataset.k||0)-(b.dataset.k||0)).map(t=>t.dataset.go))],not=all.filter(g=>!stats.games[g]);
+    return E.map(([g,v])=>{const t=tileOf(g),w=top(v.lose);
+      return `<div class="strow"><span class="stic" style="--c:${t?t.style.getPropertyValue('--c'):'var(--accent)'}">${t?t.querySelector('.ic').innerHTML:''}</span><div class="stmain"><div class="stline"><b>${esc(gName(g))}</b><span class="stn"><span><em>${v.n}</em> รอบ</span></span></div>
+        <div class="stbar"><i class="b0" style="width:${v.n/mx*100}%"></i></div><small>${t?MODE[t.dataset.mode]+' · ':''}${w?`แพ้บ่อย ${esc(w)} ${v.lose[w]} ครั้ง`:'ยังไม่มีคนแพ้'}</small></div></div>`}).join('')
+      +(not.length?`<p class="stnot">ยังไม่ได้เล่น ${not.length} เกม: ${not.map(g=>esc(gName(g))).join(', ')}</p>`:'')}
+  function rand(){const sec=(mode,title)=>{const E=Object.entries(stats.kinds[mode]||{}).sort((a,b)=>b[1]-a[1]);if(!E.length)return'';const n=E.reduce((a,[,c])=>a+c,0);
+      return `<h5 class="wgrp">${title} · ${n} ครั้ง</h5>`+E.map(([k,c])=>`<div class="stk"><span>${esc(KL[mode][k]||k)}</span><div class="stbar"><i class="b2" style="width:${c/E[0][1]*100}%"></i></div><em>${c}</em></div>`).join('')};
+    const h=sec('people','สุ่มคนรับกรรม')+sec('sushi','ซูชิวาซาบิ'),x=[stats.plain?`ปิดการสุ่มอยู่ ${stats.plain} รอบ`:'',stats.unknown?`ไม่ระบุคนแพ้ ${stats.unknown} รอบ`:''].filter(Boolean).join(' · ');
+    return (h||empty())+(x?`<p class="stnot">${x}</p>`:'')}
+  function render(){head();
+    m.querySelectorAll('.sttabs button').forEach(b=>{const on=b.dataset.t===tab;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
+    $('stBody').innerHTML=tab==='people'?people():tab==='games'?games():rand();
+    $('stSince').textContent=stats.rounds?'นับตั้งแต่ '+new Date(stats.since).toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'numeric'}):'';
+    clearTimeout(armed);armed=0;$('stReset').textContent='ล้างสถิติ';$('stReset').disabled=!stats.rounds}
+  m.querySelectorAll('.sttabs button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;render()});
+  $('openStats').onclick=()=>{actx();closeSheets();render();m.hidden=false};
+  $('stClose').onclick=()=>{m.hidden=true};
+  m.addEventListener('click',e=>{if(e.target===m)m.hidden=true});
+  $('stReset').onclick=()=>{if(!armed){armed=setTimeout(()=>{armed=0;$('stReset').textContent='ล้างสถิติ'},3000);$('stReset').textContent='แตะอีกครั้งเพื่อล้าง';return}
+    stats=stNew();stSave();render();toast('ล้างสถิติแล้ว')};
 })();
 syncPunish();
 updatePlayersUI();
