@@ -903,6 +903,24 @@ html{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100
 .stfoot small{flex:1;font-size:13px;color:var(--muted)}
 .stfoot .ghost{min-height:44px;font-size:15px}
 .stfoot .ghost:disabled{opacity:.4}
+
+/* ---------- share sheet with QR code ---------- */
+.qrsheet{align-items:stretch;text-align:center}
+.qrseg{display:flex;gap:4px;padding:4px;border-radius:16px;background:var(--panel2);margin-top:14px}
+.qrseg button{flex:1;min-height:42px;border-radius:12px;font-size:15px;color:var(--muted);transition:background .2s,color .2s}
+.qrseg button.on{background:var(--grad);color:#fff}
+.qrseg b{font-weight:700;letter-spacing:.12em}
+.qrbox{position:relative;align-self:center;width:min(100%,300px);margin-top:26px;padding:12px;border-radius:24px;background:#fff;box-shadow:0 14px 40px rgba(0,0,0,.45),0 0 0 4px rgba(255,79,163,.35)}
+.qrimg svg{display:block;width:100%;height:auto}
+.qrmi{position:absolute;width:64px;height:64px;right:-20px;top:-36px;transform:rotate(12deg);pointer-events:none}
+.qrhint{margin:18px 0 0;font-size:16px;color:var(--ink)}
+.qrurl{margin:6px 0 0;font-size:13px;color:var(--muted);word-break:break-all;-webkit-user-select:text;user-select:text}
+.qrbtns{display:flex;gap:10px;margin:18px 0 14px}
+.qrbtns>*{flex:1 1 0}
+.qrbtns .big{min-height:52px;font-size:18px}
+.rbtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.wm{overflow:hidden}
+@media (max-width:440px){.mhead #fsBtn{display:none}}
 @media (max-width:360px){.tiles{grid-auto-columns:calc((100% - 10px) / 2.3)}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
@@ -955,6 +973,7 @@ body{padding-top:env(safe-area-inset-top,0px)}
       <div class="brand"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lgB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff5cb4"/><stop offset="1" stop-color="#8b4dff"/></linearGradient></defs><rect width="64" height="64" rx="18" fill="url(#lgB)"/><circle cx="32.00" cy="13.00" r="3.1" fill="#fff" fill-opacity=".32"/><circle cx="46.85" cy="20.15" r="6.2" fill="#fff"/><circle cx="50.52" cy="36.23" r="3.1" fill="#fff" fill-opacity=".32"/><circle cx="40.24" cy="49.12" r="3.1" fill="#fff" fill-opacity=".32"/><circle cx="23.76" cy="49.12" r="3.1" fill="#fff" fill-opacity=".32"/><circle cx="13.48" cy="36.23" r="3.1" fill="#fff" fill-opacity=".32"/><circle cx="17.15" cy="20.15" r="3.1" fill="#fff" fill-opacity=".32"/><line x1="32" y1="32" x2="40.21" y2="25.45" stroke="#fff" stroke-width="4.2" stroke-linecap="round"/><circle cx="32" cy="32" r="4.6" fill="#fff"/></svg><h1 class="wm"><span class="wm1">หาคน<b>โดน</b></span><span class="wm2">เกมวงเพื่อน ลุ้นว่าใครโดน</span></h1></div>
       <button class="hbtn" id="fsBtn" hidden aria-label="เต็มจอ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <button class="hbtn coopbtn" id="coopBtn" hidden aria-label="ห้องออนไลน์"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="9" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="12.5" y="6" width="9" height="15" rx="2" fill="currentColor" opacity=".55"/><path d="M5.5 16h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><i id="coopBadge">1</i></button>
+      <button class="hbtn" id="openShare" aria-label="แชร์ลิงก์ด้วย QR code"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M6.5 6.5h1v1h-1zM16.5 6.5h1v1h-1zM6.5 16.5h1v1h-1z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M14 14h2.6v2.6H14zM17.4 17.4H20V20h-2.6zM14 18.4h1.6V20H14zM18.4 14H20v1.6h-1.6z" fill="currentColor"/></svg></button>
       <button class="hbtn" id="openStats" aria-label="สถิติ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-8M12 20V5M19 20v-5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
       <button class="hbtn" id="openSettings" aria-label="ตั้งค่า"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M19.4 13.4l1.7 1.3-2 3.5-2-.8c-.5.4-1.1.8-1.8 1l-.3 2.1h-4l-.3-2.1c-.7-.2-1.3-.6-1.8-1l-2 .8-2-3.5 1.7-1.3a7.6 7.6 0 0 1 0-2.8L2.9 9.3l2-3.5 2 .8c.5-.4 1.1-.8 1.8-1L9 3.5h4l.3 2.1c.7.2 1.3.6 1.8 1l2-.8 2 3.5-1.7 1.3a7.6 7.6 0 0 1 0 2.8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></button>
     </div>
@@ -1496,6 +1515,18 @@ body{padding-top:env(safe-area-inset-top,0px)}
   <div class="controls"><button class="big" id="cmBtn">พร้อม</button></div>
 </section>
 
+<!-- ===== SHARE (QR) ===== -->
+<div class="modal" id="qrModal" hidden role="dialog" aria-modal="true" aria-labelledby="qrTitle">
+  <div class="sheet qrsheet">
+    <div class="shead"><h3 id="qrTitle">ชวนเพื่อนมาเล่น</h3><button class="hbtn" id="qrClose" aria-label="ปิด">✕</button></div>
+    <div class="qrseg" id="qrSeg" hidden><button data-q="room">เข้าห้อง <b id="qrRoomCode"></b></button><button data-q="app">ลิงก์แอป</button></div>
+    <div class="qrbox"><div class="qrimg" id="qrImg" role="img"></div><svg class="mimon qrmi" viewBox="0 0 120 120" aria-hidden="true"><use href="#mimon"/></svg></div>
+    <p class="qrhint" id="qrHint"></p>
+    <p class="qrurl" id="qrUrl"></p>
+    <div class="qrbtns"><button class="ghost" id="qrCopy">คัดลอกลิงก์</button><button class="big" id="qrShare">แชร์</button></div>
+  </div>
+</div>
+
 <!-- ===== STATS ===== -->
 <div class="modal" id="stModal" hidden role="dialog" aria-modal="true" aria-labelledby="stTitle">
   <div class="sheet ssheet stsheet">
@@ -1550,7 +1581,7 @@ body{padding-top:env(safe-area-inset-top,0px)}
   <div class="sheet rsheet">
     <div class="shead"><h3 id="rTitle">เล่นหลายเครื่อง</h3><button class="hbtn" id="rClose" aria-label="ปิด">✕</button></div>
     <div id="rOnTop" hidden>
-      <div class="rcode"><small>รหัสห้อง</small><b id="rCodeBig"></b><button class="ghost" id="rCopy">ส่งลิงก์ชวนเพื่อน</button></div>
+      <div class="rcode"><small>รหัสห้อง</small><b id="rCodeBig"></b><div class="rbtns"><button class="ghost" id="rCopy">ส่งลิงก์ชวนเพื่อน</button><button class="ghost" id="rQR">QR code</button></div></div>
       <p class="rstat" id="rStat"></p>
       <div class="rdevs" id="rDevs"></div>
     </div>
@@ -3007,7 +3038,7 @@ function route(){
   current=id;if(window.gfsPaint)gfsPaint();if(!NET.on)setSeed(null);if(G[id])G[id].init();updatePill();
   if(id==='menu'&&window.updateIfReady)updateIfReady();
 }
-function closeSheets(){if(!$('pModal').hidden)closePlayers();$('sModal').hidden=true;$('hModal').hidden=true;$('rModal').hidden=true;$('stModal').hidden=true}
+function closeSheets(){if(!$('pModal').hidden)closePlayers();$('sModal').hidden=true;$('hModal').hidden=true;$('rModal').hidden=true;$('stModal').hidden=true;$('qrModal').hidden=true}
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{actx();if(NET.on){NET.pick(b.dataset.go);return}location.hash=b.dataset.go});
 document.querySelectorAll('.back').forEach(b=>b.onclick=()=>{if(NET.on){NET.back();return}location.hash='menu'});
 document.querySelectorAll('.helpbtn').forEach(b=>b.onclick=()=>openHelp(current));
@@ -3112,7 +3143,7 @@ function renderS(){
 }
 $('sPunish').onchange=e=>setPunish(e.target.checked);
 document.querySelectorAll('#sMode button').forEach(b=>b.onclick=()=>{cfg.pmode=b.dataset.m;save();renderS();syncPunish();tone(660,.06,'triangle',.06)});
-const APP_VERSION='1.27';
+const APP_VERSION='1.28';
 // iOS 26 home-screen apps with a see-through status bar get a page that is short by the
 // status-bar height and never draw the strip below it. When that happens the strip
 // already keeps content clear of the home bar, so the extra bottom padding is dropped.
@@ -3365,7 +3396,7 @@ function renderRoom(){
   $('rCfgNote').textContent=sbCfg()?'ตั้งค่าแล้ว':'ยังไม่ได้ตั้งค่า';
 }
 function openRoom(){closeSheets();renderMine();renderRoom();$('rModal').hidden=false}
-NET.ui=()=>{const n=Object.keys(NET.devs).length||1,b=$('coopBtn');b.hidden=!NET.on;$('coopBadge').textContent=n;
+NET.ui=()=>{const n=Object.keys(NET.devs).length||1,b=$('coopBtn');b.hidden=!NET.on;$('openShare').hidden=NET.on;$('coopBadge').textContent=n;
   $('sCoopS').textContent=NET.on?`อยู่ในห้อง ${NET.code} · ${n} เครื่อง · ${NET.host?'คุณเป็นหัวห้อง':'หัวห้องเลือกเกม'}`:'สร้างห้องหรือเข้าห้องเพื่อนผ่านเน็ต';
   $('sCoop').textContent=NET.on?'ดูห้อง':'เปิด';updatePill()};
 $('coopBtn').onclick=openRoom;$('sCoop').onclick=openRoom;
@@ -3381,7 +3412,7 @@ $('rLeave').onclick=leaveRoom;
 $('rSave').onclick=()=>{const url=$('rUrl').value.trim().replace(/\/+$/,''),key=$('rKey').value.trim();
   if(!/^https:\/\/.+/.test(url)||key.length<20){rErr('URL ต้องขึ้นต้นด้วย https:// และ anon key ต้องครบทั้งชุด');return}
   try{localStorage.setItem('hk-sb',JSON.stringify({url,key}))}catch(e){}rErr('');$('rCfg').open=false;renderRoom();toast('บันทึกค่า Supabase แล้ว')};
-$('rCopy').onclick=async()=>{const link=location.origin+location.pathname+'?room='+NET.code;
+$('rCopy').onclick=async()=>{const link=shareBase()+'?room='+NET.code;
   if(navigator.share){try{await navigator.share({title:'หาคนโดน',text:`มาเล่นด้วยกัน ห้อง ${NET.code}`,url:link});return}catch(e){}}
   try{await navigator.clipboard.writeText(link);toast('คัดลอกลิงก์แล้ว')}catch(e){toast(link)}};
 (()=>{const q=new URLSearchParams(location.search).get('room');if(q){$('rCode').value=q.toUpperCase().slice(0,4);setTimeout(openRoom,300)}})();
@@ -3469,6 +3500,88 @@ NET.ui();
   m.addEventListener('click',e=>{if(e.target===m)m.hidden=true});
   $('stReset').onclick=()=>{if(!armed){armed=setTimeout(()=>{armed=0;$('stReset').textContent='ล้างสถิติ'},3000);$('stReset').textContent='แตะอีกครั้งเพื่อล้าง';return}
     stats=stNew();stSave();render();toast('ล้างสถิติแล้ว')};
+})();
+/* ---------- QR code: byte mode, error correction level M, versions 1–10 (up to 213 bytes,
+   plenty for a link). Follows the QR Code Model 2 spec; drawn as one SVG path. ---------- */
+const QR=(()=>{
+  const ECC=[10,16,26,18,24,16,18,22,22,26],BLK=[1,1,1,2,2,4,4,4,5,5],ALIGN=[[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50]];
+  const mul=(x,y)=>{let z=0;for(let i=7;i>=0;i--){z=(z<<1)^((z>>>7)*0x11D);z^=((y>>>i)&1)*x}return z};
+  function divisor(d){const r=Array(d).fill(0);r[d-1]=1;let root=1;for(let i=0;i<d;i++){for(let j=0;j<d;j++){r[j]=mul(r[j],root);if(j+1<d)r[j]^=r[j+1]}root=mul(root,2)}return r}
+  function remainder(data,div){const r=div.map(()=>0);for(const b of data){const f=b^r.shift();r.push(0);div.forEach((c,i)=>r[i]^=mul(c,f))}return r}
+  const rawModules=v=>{let r=(16*v+128)*v+64;if(v>=2){const a=Math.floor(v/7)+2;r-=(25*a-10)*a-55;if(v>=7)r-=36}return r};
+  function penalty(m,n){let p=0,dark=0;
+    for(let pass=0;pass<2;pass++)for(let a=0;a<n;a++){let run=0,prev=null,line='';
+      for(let b=0;b<n;b++){const d=pass?m[b][a]:m[a][b];line+=d?1:0;if(d===prev){run++;if(run===5)p+=3;else if(run>5)p++}else{run=1;prev=d}}
+      for(const pat of ['10111010000','00001011101'])for(let i=line.indexOf(pat);i>=0;i=line.indexOf(pat,i+1))p+=40}
+    for(let y=0;y<n-1;y++)for(let x=0;x<n-1;x++){const c=m[y][x];if(c===m[y][x+1]&&c===m[y+1][x]&&c===m[y+1][x+1])p+=3}
+    for(const r of m)for(const d of r)if(d)dark++;
+    return p+Math.floor(Math.abs(dark*20-n*n*10)/(n*n))*10}
+  function encode(text){
+    const bytes=[...new TextEncoder().encode(text)];let v=1;
+    for(;v<=10;v++)if(4+(v<10?8:16)+bytes.length*8<=(Math.floor(rawModules(v)/8)-ECC[v-1]*BLK[v-1])*8)break;
+    if(v>10)throw new Error('QR: text too long');
+    const raw=Math.floor(rawModules(v)/8),ecl=ECC[v-1],nb=BLK[v-1],cap=(raw-ecl*nb)*8,bits=[];
+    const put=(val,k)=>{for(let i=k-1;i>=0;i--)bits.push((val>>>i)&1)};
+    put(4,4);put(bytes.length,v<10?8:16);bytes.forEach(b=>put(b,8));
+    put(0,Math.min(4,cap-bits.length));put(0,(8-bits.length%8)%8);
+    for(let pad=0xEC;bits.length<cap;pad^=0xEC^0x11)put(pad,8);
+    const data=[];for(let i=0;i<bits.length;i+=8)data.push(bits.slice(i,i+8).reduce((a,b)=>a*2+b,0));
+    const shortN=nb-raw%nb,shortLen=Math.floor(raw/nb),div=divisor(ecl),blocks=[];
+    for(let i=0,k=0;i<nb;i++){const d=data.slice(k,k+shortLen-ecl+(i<shortN?0:1));k+=d.length;const e=remainder(d,div);if(i<shortN)d.push(0);blocks.push(d.concat(e))}
+    const cw=[];for(let i=0;i<blocks[0].length;i++)blocks.forEach((b,j)=>{if(i!==shortLen-ecl||j>=shortN)cw.push(b[i])});
+    const n=17+4*v,m=[...Array(n)].map(()=>Array(n).fill(false)),fn=[...Array(n)].map(()=>Array(n).fill(false));
+    const set=(x,y,d)=>{m[y][x]=d;fn[y][x]=true};
+    for(let i=0;i<n;i++){set(6,i,i%2===0);set(i,6,i%2===0)}
+    const finder=(cx,cy)=>{for(let dy=-4;dy<=4;dy++)for(let dx=-4;dx<=4;dx++){const x=cx+dx,y=cy+dy,d=Math.max(Math.abs(dx),Math.abs(dy));if(x>=0&&x<n&&y>=0&&y<n)set(x,y,d!==2&&d!==4)}};
+    finder(3,3);finder(n-4,3);finder(3,n-4);
+    const al=ALIGN[v-1],na=al.length;
+    for(let i=0;i<na;i++)for(let j=0;j<na;j++){if((i===0&&j===0)||(i===0&&j===na-1)||(i===na-1&&j===0))continue;
+      for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++)set(al[i]+dx,al[j]+dy,Math.max(Math.abs(dx),Math.abs(dy))!==1)}
+    const fmt=mask=>{let r=mask;for(let i=0;i<10;i++)r=(r<<1)^((r>>>9)*0x537);const b=((mask<<10)|r)^0x5412,g=i=>((b>>>i)&1)===1;
+      for(let i=0;i<=5;i++)set(8,i,g(i));set(8,7,g(6));set(8,8,g(7));set(7,8,g(8));for(let i=9;i<15;i++)set(14-i,8,g(i));
+      for(let i=0;i<8;i++)set(n-1-i,8,g(i));for(let i=8;i<15;i++)set(8,n-15+i,g(i));set(8,n-8,true)};
+    fmt(0);
+    if(v>=7){let r=v;for(let i=0;i<12;i++)r=(r<<1)^((r>>>11)*0x1F25);const b=(v<<12)|r;
+      for(let i=0;i<18;i++){const d=((b>>>i)&1)===1,a=n-11+i%3,c=Math.floor(i/3);set(a,c,d);set(c,a,d)}}
+    let k=0;
+    for(let right=n-1;right>=1;right-=2){if(right===6)right=5;
+      for(let vert=0;vert<n;vert++)for(let j=0;j<2;j++){const x=right-j,y=((right+1)&2)===0?n-1-vert:vert;
+        if(!fn[y][x]&&k<cw.length*8){m[y][x]=((cw[k>>>3]>>>(7-(k&7)))&1)===1;k++}}}
+    const MASK=[(x,y)=>(x+y)%2===0,(x,y)=>y%2===0,(x,y)=>x%3===0,(x,y)=>(x+y)%3===0,(x,y)=>(Math.floor(x/3)+Math.floor(y/2))%2===0,
+      (x,y)=>x*y%2+x*y%3===0,(x,y)=>(x*y%2+x*y%3)%2===0,(x,y)=>((x+y)%2+x*y%3)%2===0];
+    const flip=q=>{for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(!fn[y][x]&&MASK[q](x,y))m[y][x]=!m[y][x]};
+    let best=0,bestP=Infinity;
+    for(let q=0;q<8;q++){flip(q);fmt(q);const pn=penalty(m,n);if(pn<bestP){bestP=pn;best=q}flip(q)}
+    flip(best);fmt(best);return m}
+  function svg(text,quiet=4){const m=encode(text),n=m.length,w=n+quiet*2;let d='';
+    for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(m[y][x])d+=`M${x+quiet} ${y+quiet}h1v1h-1z`;
+    return `<svg viewBox="0 0 ${w} ${w}" shape-rendering="crispEdges" aria-hidden="true"><rect width="${w}" height="${w}" fill="#fff"/><path d="${d}" fill="#140a26"/></svg>`}
+  return{encode,svg};
+})();
+// Links point at the GitHub Pages site, also from the claude.ai preview or a local copy.
+const SITE_URL='https://cinnammonmio.github.io/hakhondon/';
+const shareBase=()=>/\.github\.io$/.test(location.hostname)?location.origin+location.pathname.replace(/index\.html$/,''):SITE_URL;
+/* ---------- share sheet: QR code for the app, or for joining the room this device is in ---------- */
+(()=>{const m=$('qrModal');let mode='app';
+  const inRoom=()=>NET.on&&!!NET.code;
+  const url=()=>mode==='room'&&inRoom()?shareBase()+'?room='+NET.code:shareBase();
+  function render(){if(!inRoom())mode='app';
+    $('qrSeg').hidden=!inRoom();$('qrRoomCode').textContent=NET.code||'';
+    m.querySelectorAll('#qrSeg button').forEach(b=>{const on=b.dataset.q===mode;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+    const u=url();$('qrImg').innerHTML=QR.svg(u);$('qrImg').setAttribute('aria-label','QR code ลิงก์ '+u);$('qrUrl').textContent=u.replace(/^https:\/\//,'');
+    $('qrTitle').textContent=mode==='room'?'ชวนเข้าห้อง':'ชวนเพื่อนมาเล่น';
+    $('qrHint').textContent=mode==='room'?'สแกนด้วยกล้องมือถือ ใส่ชื่อแล้วกดเข้าห้องได้เลย':'สแกนด้วยกล้องมือถือเพื่อเปิดหาคนโดน'}
+  window.openShare=q=>{actx();closeSheets();mode=q||(inRoom()?'room':'app');render();m.hidden=false};
+  m.querySelectorAll('#qrSeg button').forEach(b=>b.onclick=()=>{mode=b.dataset.q;render()});
+  $('openShare').onclick=()=>openShare();
+  $('rQR').onclick=()=>openShare('room');
+  $('qrClose').onclick=()=>{m.hidden=true};
+  m.addEventListener('click',e=>{if(e.target===m)m.hidden=true});
+  $('qrCopy').onclick=async()=>{const u=url();try{await navigator.clipboard.writeText(u);toast('คัดลอกลิงก์แล้ว')}catch(e){toast(u)}};
+  $('qrShare').hidden=!navigator.share;
+  $('qrShare').onclick=async()=>{const u=url();
+    try{await navigator.share({title:'หาคนโดน',text:mode==='room'?`มาเล่นด้วยกัน ห้อง ${NET.code}`:'มาเล่นหาคนโดนกัน',url:u})}
+    catch(e){if(!e||e.name!=='AbortError')$('qrCopy').onclick()}};
 })();
 syncPunish();
 updatePlayersUI();
