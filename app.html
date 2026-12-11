@@ -672,6 +672,7 @@ html{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100
 .dots{gap:0;align-items:center}
 .pdot.gapL{margin-left:10px}
 .gfoot .ver{position:static;transform:none;font-size:11px;opacity:.55}
+.gfoot .ver.vcheck{cursor:pointer;padding:6px 12px;margin:-6px 0}
 @media (max-height:700px){.hello .mbtn{width:56px;height:56px}.bline span{font-size:15px}}
 .vbug .menu-wrap{padding-bottom:2px}
 .vbug .controls{padding-bottom:8px}
@@ -2895,6 +2896,7 @@ function route(){
   document.querySelectorAll('.view').forEach(v=>v.hidden=v.id!=='v-'+id);
   updatePlayersUI();
   current=id;if(window.gfsPaint)gfsPaint();if(!NET.on)setSeed(null);if(G[id])G[id].init();updatePill();
+  if(id==='menu'&&window.updateIfReady)updateIfReady();
 }
 function closeSheets(){if(!$('pModal').hidden)closePlayers();$('sModal').hidden=true;$('hModal').hidden=true;$('rModal').hidden=true}
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{actx();if(NET.on){NET.pick(b.dataset.go);return}location.hash=b.dataset.go});
@@ -3001,7 +3003,7 @@ function renderS(){
 }
 $('sPunish').onchange=e=>setPunish(e.target.checked);
 document.querySelectorAll('#sMode button').forEach(b=>b.onclick=()=>{cfg.pmode=b.dataset.m;save();renderS();syncPunish();tone(660,.06,'triangle',.06)});
-const APP_VERSION='1.25';
+const APP_VERSION='1.26';
 // iOS 26 home-screen apps with a see-through status bar get a page that is short by the
 // status-bar height and never draw the strip below it. When that happens the strip
 // already keeps content clear of the home bar, so the extra bottom padding is dropped.
@@ -3298,6 +3300,25 @@ NET.ui();
   const left=()=>{if(api&&!fsEl()){api=false;if(on)set(false)}};
   d.addEventListener('fullscreenchange',left);d.addEventListener('webkitfullscreenchange',left);
   window.gfsPaint=paint;
+})();
+/* GitHub Pages lets a browser keep the page for up to 10 minutes after an update. The site
+   build ships version.json: check it on open, whenever the app comes back to the front, and
+   when the version line is tapped, then switch to the new version while on the home screen
+   (never in the middle of a game or a room). Only the site build has the manifest link. */
+(()=>{if(!document.querySelector('link[rel="manifest"]')||!window.fetch)return;
+  let ready=null,busy=false;
+  const go=v=>{const q=new URLSearchParams(location.search);q.set('v',v);location.replace(location.pathname+'?'+q+location.hash)};
+  const safe=()=>current==='menu'&&!NET.on;
+  async function check(manual){if(busy)return;busy=true;
+    try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});
+      if(r.ok){const v=String((await r.json()).v||'');
+        if(v&&v!==APP_VERSION&&new URLSearchParams(location.search).get('v')!==v){ready=v;if(safe())go(v);else if(manual)toast('มีเวอร์ชัน '+v+' กลับหน้าหลักเพื่ออัปเดต')}
+        else if(manual)toast('เป็นเวอร์ชันล่าสุดแล้ว')}}
+    catch(e){if(manual)toast('เช็กเวอร์ชันไม่ได้ ลองใหม่อีกครั้ง')}
+    busy=false}
+  window.updateIfReady=()=>{if(ready&&safe())go(ready)};
+  const vl=$('verLine');vl.classList.add('vcheck');vl.title='แตะเพื่อเช็กเวอร์ชันใหม่';vl.onclick=()=>check(true);
+  check();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')check()});
 })();
 syncPunish();
 updatePlayersUI();

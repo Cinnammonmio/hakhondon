@@ -46,3 +46,10 @@ end = body.index("</style>") + len("</style>")
 html = HEAD + body[:end] + "\n" + STANDALONE + "</head>\n<body>\n" + body[end:] + "\n</body>\n</html>\n"
 (ROOT / "index.html").write_text(html, encoding="utf-8")
 print("built index.html", len(html), "bytes")
+
+# The app compares this with its own APP_VERSION to pick up a new version straight away,
+# instead of waiting for the browser's cached copy of index.html to expire.
+import json, re
+ver = re.search(r"const APP_VERSION='([^']+)'", body).group(1)
+(ROOT / "version.json").write_text(json.dumps({"v": ver}) + "\n", encoding="utf-8")
+print("version.json", ver)
