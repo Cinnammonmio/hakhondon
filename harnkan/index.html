@@ -1,18 +1,16 @@
 <!doctype html>
-<html lang="th" data-theme="dark">
+<html lang="th" data-theme="hk">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <title>หารกัน · หารค่าข้าว ค่าเหล้า ในวงเพื่อน</title>
 <meta name="description" content="หารกัน: หารค่าอาหาร เหล้า เบียร์ ในวงเพื่อน คนมาช้าหารน้อย คนจ่ายหลายคน สรุปใครโอนให้ใคร พร้อม QR พร้อมเพย์">
-<meta name="theme-color" content="#0d1c17">
+<meta name="theme-color" content="#13091f">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="หารกัน">
 <link rel="icon" type="image/svg+xml" href="logo.svg">
-<link rel="preload" href="fonts/taviraj-thai-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/ibm-plex-sans-thai-thai-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="manifest" href="manifest.webmanifest">
 <style>
@@ -27,6 +25,15 @@
 @font-face{font-family:'Plex Thai';font-weight:600 700;font-display:swap;src:url(fonts/ibm-plex-sans-thai-thai-600-normal.woff2) format('woff2');unicode-range:U+02D7,U+0303,U+0331,U+0E01-0E5B,U+200C-200D,U+25CC}
 @font-face{font-family:'Plex Thai';font-weight:600 700;font-display:swap;src:url(fonts/ibm-plex-sans-thai-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 
+@font-face{font-family:'Mitr';font-weight:400;font-display:swap;src:url(fonts/mitr-thai-400-normal.woff2) format('woff2');unicode-range:U+02D7,U+0303,U+0331,U+0E01-0E5B,U+200C-200D,U+25CC}
+@font-face{font-family:'Mitr';font-weight:400;font-display:swap;src:url(fonts/mitr-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Mitr';font-weight:500 600;font-display:swap;src:url(fonts/mitr-thai-500-normal.woff2) format('woff2');unicode-range:U+02D7,U+0303,U+0331,U+0E01-0E5B,U+200C-200D,U+25CC}
+@font-face{font-family:'Mitr';font-weight:500 600;font-display:swap;src:url(fonts/mitr-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Mitr';font-weight:700;font-display:swap;src:url(fonts/mitr-thai-700-normal.woff2) format('woff2');unicode-range:U+02D7,U+0303,U+0331,U+0E01-0E5B,U+200C-200D,U+25CC}
+@font-face{font-family:'Mitr';font-weight:700;font-display:swap;src:url(fonts/mitr-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Anuphan';font-weight:600 700;font-display:swap;src:url(fonts/anuphan-thai-700-normal.woff2) format('woff2');unicode-range:U+02D7,U+0303,U+0331,U+0E01-0E5B,U+200C-200D,U+25CC}
+@font-face{font-family:'Anuphan';font-weight:600 700;font-display:swap;src:url(fonts/anuphan-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
 /* Bottle-green leather, brass foil, ivory receipt paper: a bar's bill folder */
 :root{
   --bg:#0d1c17;--bg-deep:#08130f;--panel:#132620;--panel2:#1a3129;--field:rgba(0,0,0,.22);
@@ -34,7 +41,9 @@
   --tx:#efe6d2;--mut:#93a89c;--brass:#d4b06a;--brass-hi:#f1dca4;--brass-lo:#9b7535;--on-brass:#1f1707;
   --paper:#f4ebd9;--ink:#2b2217;--ink-mut:#83725b;--bad:#eb9a84;--ok:#a9d39b;
   --grain-o:.28;--glow:rgba(214,182,120,.11);--shadow:0 18px 40px rgba(0,0,0,.45);
-  --serif:'Taviraj','Noto Serif Thai',Georgia,serif;--sans:'Plex Thai','IBM Plex Sans Thai',system-ui,-apple-system,sans-serif;
+  --serif:'Taviraj','Noto Serif Thai',Georgia,serif;--display:var(--serif);--hw:600;--dw:600;
+  --ink-line:var(--ink-line);--ink-dot:var(--ink-dot);--ink-dot2:var(--ink-dot2);--rc-tag:#8a6421;--stamp:#2f7d4a;
+  --toast-bg:#1c3229;--toast-line:rgba(214,182,120,.35);--toast-tx:#efe6d2;--toast-btn:#e7c983;--sans:'Plex Thai','IBM Plex Sans Thai',system-ui,-apple-system,sans-serif;
   --foil:linear-gradient(115deg,var(--brass-lo) 0%,var(--brass-hi) 36%,var(--brass) 58%,var(--brass-lo) 100%);
   color-scheme:dark}
 html[data-theme=light]{
@@ -61,10 +70,10 @@ input{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--brass);outline-offset:2px;border-radius:8px}
 [hidden]{display:none!important}
 h1,h2,h3,h4,p{margin:0}
-h2{font:600 25px/1.2 var(--serif);letter-spacing:.005em}
-h3{font:600 18px/1.3 var(--serif)}
+h2{font:var(--hw) 25px/1.2 var(--serif);letter-spacing:.005em}
+h3{font:var(--hw) 18px/1.3 var(--serif)}
 small,.mut{color:var(--mut)}
-.amt{font-family:var(--serif);font-weight:600;font-variant-numeric:lining-nums tabular-nums}
+.amt{font-family:var(--serif);font-weight:var(--hw);font-variant-numeric:lining-nums tabular-nums}
 .ic svg,svg.ic,.btn>svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;display:block;flex:none}
 .ic.gi svg{width:17px;height:17px}
 .chip .ic.gi{color:var(--brass)}
@@ -84,9 +93,9 @@ small,.mut{color:var(--mut)}
   box-shadow:inset 0 1px 0 rgba(255,255,255,.05),var(--shadow)}
 .cover::before{content:"";position:absolute;inset:9px;border-radius:19px;border:1.5px dashed var(--stitch);pointer-events:none}
 .cover .logo{width:66px;height:66px;border-radius:18px;display:block;margin:0 auto 14px;box-shadow:0 10px 24px rgba(0,0,0,.35)}
-.wordmark{font:600 46px/1.1 var(--serif);background:var(--foil);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:.01em;padding:4px 0}
+.wordmark{font:var(--dw) 46px/1.1 var(--display);background:var(--foil);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:.01em;padding:4px 0}
 .cover .tagline{color:var(--mut);font-size:15px;margin:6px 0 22px}
-.newbill{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;padding:15px;border-radius:16px;background:var(--foil);color:var(--on-brass);font:600 18px/1.2 var(--serif);
+.newbill{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;padding:15px;border-radius:16px;background:var(--foil);color:var(--on-brass);font:var(--hw) 18px/1.2 var(--serif);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -2px 0 rgba(0,0,0,.18),0 10px 24px rgba(0,0,0,.3)}
 .newbill:active{transform:translateY(1px)}
 .newbill .ic svg{width:20px;height:20px;stroke-width:2.2}
@@ -95,7 +104,7 @@ small,.mut{color:var(--mut)}
 .brow{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--rule);cursor:pointer}
 .brow:active{opacity:.7}
 .bdate{width:46px;flex:none;text-align:center;padding-right:12px;border-right:1px solid var(--rule)}
-.bdate b{display:block;font:600 26px/1 var(--serif);color:var(--brass)}
+.bdate b{display:block;font:var(--hw) 26px/1 var(--serif);color:var(--brass)}
 .bdate small{font-size:12px}
 .brow .bm{flex:1;min-width:0}
 .brow .bt{display:block;font-weight:500;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -109,7 +118,7 @@ small,.mut{color:var(--mut)}
 .welcome h3{margin-bottom:8px}
 .welcome ol{list-style:none;margin:0;padding:0;counter-reset:s}
 .welcome li{counter-increment:s;display:flex;gap:14px;padding:11px 0;border-bottom:1px solid var(--rule);color:var(--mut)}
-.welcome li::before{content:counter(s);font:600 20px/1.2 var(--serif);color:var(--brass);width:16px;flex:none}
+.welcome li::before{content:counter(s);font:var(--hw) 20px/1.2 var(--serif);color:var(--brass);width:16px;flex:none}
 .welcome b{color:var(--tx);font-weight:500}
 .ver{text-align:center;font-size:12px;color:var(--mut);margin:30px 0 6px;cursor:pointer;letter-spacing:.02em}
 
@@ -133,7 +142,7 @@ small,.mut{color:var(--mut)}
 .tag.pay{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 45%,transparent)}
 .chip{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;border:1px solid var(--rule);background:var(--panel);white-space:nowrap;font-weight:500}
 .chip:active{transform:scale(.97)}
-.chip small{font-family:var(--serif);font-weight:600;color:var(--brass)}
+.chip small{font-family:var(--serif);font-weight:var(--hw);color:var(--brass)}
 .chip.fav{border-color:color-mix(in srgb,var(--brass) 55%,transparent);color:var(--brass-hi)}
 html[data-theme=light] .chip.fav{color:var(--brass-lo)}
 .chip.fav .ci{color:var(--brass)}
@@ -141,7 +150,7 @@ html[data-theme=light] .chip.fav{color:var(--brass-lo)}
 .chip.on{background:var(--foil);color:var(--on-brass);border-color:transparent}
 
 /* bill */
-.titlein{flex:1;min-width:0;font:600 21px/1.2 var(--serif);background:transparent;border:0;outline:0;padding:8px 6px;border-radius:10px;text-overflow:ellipsis}
+.titlein{flex:1;min-width:0;font:var(--hw) 21px/1.2 var(--serif);background:transparent;border:0;outline:0;padding:8px 6px;border-radius:10px;text-overflow:ellipsis}
 .titlein:focus{background:var(--field)}
 .tabs{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--rule);margin:0 0 6px}
 .tabs button{padding:11px 4px 12px;font-weight:500;color:var(--mut);position:relative}
@@ -167,7 +176,7 @@ html[data-theme=light] .chip.fav{color:var(--brass-lo)}
 .itot{min-width:58px;text-align:right;font-size:17px}
 .stepper{display:inline-flex;align-items:center;border:1px solid var(--rule);border-radius:999px;flex:none}
 .stepper button{width:32px;height:32px;font-size:19px;color:var(--brass);display:grid;place-items:center}
-.stepper span,.stepper input{min-width:20px;width:26px;text-align:center;font:600 15px var(--serif);background:transparent;border:0;outline:0;padding:0;font-variant-numeric:lining-nums tabular-nums}
+.stepper span,.stepper input{min-width:20px;width:26px;text-align:center;font:var(--hw) 15px var(--serif);background:transparent;border:0;outline:0;padding:0;font-variant-numeric:lining-nums tabular-nums}
 .stepper.big button{width:46px;height:46px}
 .stepper.big input{width:44px;font-size:19px}
 .empty{color:var(--mut);text-align:center;padding:16px 6px;font-size:14px}
@@ -186,7 +195,7 @@ html[data-theme=light] .seg button.on{color:var(--brass-lo)}
 .in::placeholder{color:color-mix(in srgb,var(--mut) 80%,transparent)}
 .in.sm{width:96px;padding:7px 11px;text-align:right}
 .in.sm.pay{width:150px}
-.in.num{text-align:right;font-family:var(--serif);font-weight:600;font-variant-numeric:lining-nums tabular-nums}
+.in.num{text-align:right;font-family:var(--serif);font-weight:var(--hw);font-variant-numeric:lining-nums tabular-nums}
 .payrow{display:flex;align-items:center;gap:10px;padding:6px 0}
 .payrow b{flex:1;font-weight:500}
 .paystat{margin-top:12px;font-size:14px;padding:10px 14px;border-radius:12px;border:1px solid var(--rule)}
@@ -214,28 +223,28 @@ html[data-theme=light] .seg button.on{color:var(--brass-lo)}
 .rcpt small{color:var(--ink-mut)}
 .rc-head{text-align:center}
 .rc-logo{width:34px;height:34px;border-radius:10px;display:block;margin:0 auto 8px}
-.rc-head b{display:block;font:600 20px/1.3 var(--serif)}
+.rc-head b{display:block;font:var(--hw) 20px/1.3 var(--serif)}
 .rc-head small{font-size:12.5px}
-.rc-total{text-align:center;margin:18px 0 14px;padding:14px 0;border-top:1.5px dashed rgba(43,34,23,.25);border-bottom:1.5px dashed rgba(43,34,23,.25)}
+.rc-total{text-align:center;margin:18px 0 14px;padding:14px 0;border-top:1.5px dashed var(--ink-line);border-bottom:1.5px dashed var(--ink-line)}
 .rc-total small{display:block;font-size:13px}
-.rc-total .big{display:block;font:600 44px/1.15 var(--serif);font-variant-numeric:lining-nums;letter-spacing:-.01em}
+.rc-total .big{display:block;font:var(--hw) 44px/1.15 var(--serif);font-variant-numeric:lining-nums;letter-spacing:-.01em}
 .ld{display:flex;align-items:baseline;gap:6px;padding:3px 0}
 .ld>span{min-width:0;display:inline-flex;align-items:center;gap:7px}
-.ld>i{flex:1;min-width:14px;border-bottom:1.5px dotted rgba(43,34,23,.32);transform:translateY(-4px)}
-.ld>b{font-family:var(--serif);font-weight:600;font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}
+.ld>i{flex:1;min-width:14px;border-bottom:1.5px dotted var(--ink-dot);transform:translateY(-4px)}
+.ld>b{font-family:var(--serif);font-weight:var(--hw);font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}
 .rc-lines{font-size:14px}
 .rc-lines .ld>span{color:var(--ink-mut)}
-.rc-people{margin-top:14px;padding-top:12px;border-top:1.5px dashed rgba(43,34,23,.25)}
+.rc-people{margin-top:14px;padding-top:12px;border-top:1.5px dashed var(--ink-line)}
 .rp{padding:7px 0;cursor:pointer}
 .rp .ld>span{font-weight:500}
 .rp .ld>b{font-size:18px}
 .rp-sub{display:block;font-size:12.5px;padding-left:29px;margin-top:-2px}
-.rcpt .tag.w{color:#8a6421;border-color:rgba(138,100,33,.45)}
+.rcpt .tag.w{color:var(--rc-tag);border-color:color-mix(in srgb,var(--rc-tag) 45%,transparent)}
 .pdet{margin:6px 0 4px 29px;font-size:13px;color:var(--ink-mut)}
-.pdet .ld>i{border-color:rgba(43,34,23,.2)}
+.pdet .ld>i{border-color:var(--ink-dot2)}
 .pdet .ld>b{font-weight:500;color:var(--ink)}
 .rc-foot{text-align:center;font-size:13px;color:var(--ink-mut);margin-top:16px}
-.stamp{position:absolute;right:16px;top:62px;transform:rotate(-12deg);font:600 17px/1 var(--serif);color:#2f7d4a;border:2px solid #2f7d4a;border-radius:8px;padding:6px 10px;opacity:.75;letter-spacing:.04em;pointer-events:none}
+.stamp{position:absolute;right:16px;top:62px;transform:rotate(-12deg);font:var(--hw) 17px/1 var(--serif);color:var(--stamp);border:2px solid var(--stamp);border-radius:8px;padding:6px 10px;opacity:.75;letter-spacing:.04em;pointer-events:none}
 .note{border-radius:14px;padding:11px 14px;margin:0 0 12px;font-size:14px;border:1px solid color-mix(in srgb,var(--bad) 40%,transparent);color:var(--tx)}
 .note.info{border-color:var(--rule);color:var(--mut)}
 .trow{display:flex;align-items:center;gap:8px;padding:11px 0;border-top:1px solid var(--rule);cursor:pointer}
@@ -254,7 +263,7 @@ html[data-theme=light] .seg button.on{color:var(--brass-lo)}
 .me{position:relative;border-radius:22px;padding:20px 18px;margin:14px 0;background:var(--panel)}
 .me::before{content:"";position:absolute;inset:7px;border-radius:16px;border:1.5px dashed var(--stitch);pointer-events:none}
 .me .mh{display:flex;gap:12px;align-items:center;margin-bottom:6px}
-.me .mh b{font:600 18px var(--serif)}
+.me .mh b{font:var(--hw) 18px var(--serif)}
 .me .pay{margin-top:12px;text-align:center}
 .sharebar{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:18px 0 8px}
 .sharebar .btn{flex-direction:column;gap:5px;padding:13px 6px;font-size:13px;background:transparent}
@@ -332,14 +341,82 @@ html[data-theme=light] .seg button.on{color:var(--brass-lo)}
 .qrbox{background:#fff;border-radius:18px;padding:10px;width:min(76vw,290px);margin:6px auto 12px;box-shadow:0 0 0 1px var(--rule),0 0 0 7px color-mix(in srgb,var(--brass) 12%,transparent),0 16px 30px rgba(0,0,0,.3)}
 .qrbox svg{display:block;width:100%;height:auto}
 .qrcap{text-align:center;font-size:14px;color:var(--mut);margin-bottom:12px}
-.qrcap b{color:var(--tx);font:600 26px/1.3 var(--serif);display:block;font-variant-numeric:lining-nums}
+.qrcap b{color:var(--tx);font:var(--hw) 26px/1.3 var(--serif);display:block;font-variant-numeric:lining-nums}
 .linkbox{font-size:12.5px;color:var(--mut);border:1px solid var(--rule);border-radius:12px;padding:9px 12px;word-break:break-all;max-height:58px;overflow:hidden;margin-bottom:10px}
 .btncol{display:grid;gap:8px}
-.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:80;background:#1c3229;color:#efe6d2;border:1px solid rgba(214,182,120,.35);padding:11px 16px;border-radius:14px;box-shadow:0 14px 34px rgba(0,0,0,.4);display:flex;gap:14px;align-items:center;font-size:14px;max-width:calc(100% - 32px);animation:up .22s}
-.toast button{color:#e7c983;font-weight:600}
+.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:80;background:var(--toast-bg);color:var(--toast-tx);border:1px solid var(--toast-line);padding:11px 16px;border-radius:14px;box-shadow:0 14px 34px rgba(0,0,0,.4);display:flex;gap:14px;align-items:center;font-size:14px;max-width:calc(100% - 32px);animation:up .22s}
+.toast button{color:var(--toast-btn);font-weight:600}
 .shared-banner{display:flex;gap:12px;align-items:center;padding:6px 0 14px;border-bottom:1px solid var(--rule)}
 .shared-banner .ic{color:var(--brass)}
-.shared-banner b{font:600 18px var(--serif)}
+.shared-banner b{font:var(--hw) 18px var(--serif)}
+
+/* ===== theme: หาคนโดน (same palette, fonts, buttons and mascot as the party-game app) ===== */
+html[data-theme=hk]{
+  --bg:#13091f;--bg-deep:#0e0618;--panel:#1e1035;--panel2:#2b1749;--field:#13091f;
+  --rule:#3f2a66;--stitch:rgba(255,79,163,.5);
+  --tx:#fbf5ff;--mut:#ab9fcc;--brass:#ff4fa3;--brass-hi:#ff9ad5;--brass-lo:#a55cff;--on-brass:#fff;
+  --foil:linear-gradient(135deg,#ff4fa3 0%,#b44dff 100%);
+  --paper:#120820;--ink:#fbf5ff;--ink-mut:#ab9fcc;--ink-line:#3f2a66;--ink-dot:rgba(171,159,204,.38);--ink-dot2:rgba(171,159,204,.22);--rc-tag:#ff9ad5;--stamp:#ffd04d;
+  --bad:#ff5a4e;--ok:#5fe0a0;--grain-o:0;--shadow:0 12px 28px rgba(0,0,0,.4);
+  --serif:"Mitr","Noto Sans Thai",system-ui,sans-serif;--sans:"Mitr","Noto Sans Thai",system-ui,sans-serif;--display:"Anuphan","Mitr",system-ui,sans-serif;--hw:500;--dw:700;
+  --toast-bg:#2b1749;--toast-line:#3f2a66;--toast-tx:#fbf5ff;--toast-btn:#ff4fa3;color-scheme:dark}
+html[data-theme=hk] body{font-size:15px}
+html[data-theme=hk] body::after{background:radial-gradient(90vmax 60vmax at 0% -10%,rgba(150,60,255,.28),transparent 60%),radial-gradient(80vmax 55vmax at 110% 0%,rgba(255,60,160,.22),transparent 55%),radial-gradient(70vmax 45vmax at 50% 62%,rgba(120,50,230,.16),transparent 70%)}
+html[data-theme=hk] .btn.pri,html[data-theme=hk] .newbill{color:#fff;font-weight:500;text-shadow:0 1px 2px rgba(80,0,60,.35);box-shadow:0 5px 0 #6a23c4,0 12px 28px rgba(255,79,163,.28)}
+html[data-theme=hk] .btn.pri:active,html[data-theme=hk] .newbill:active{transform:translateY(4px);box-shadow:0 1px 0 #6a23c4}
+html[data-theme=hk] .btn{background:var(--panel2);border-color:transparent;border-radius:16px}
+html[data-theme=hk] .btn.pri{background:var(--foil)}
+html[data-theme=hk] .sharebar .btn{background:var(--panel);border:1px solid var(--rule)}
+html[data-theme=hk] .iconbtn{background:var(--panel2);border:0}
+html[data-theme=hk] .iconbtn.acc{background:var(--foil);color:#fff;box-shadow:0 4px 0 #6a23c4}
+html[data-theme=hk] .cover{display:grid;grid-template-columns:52px 1fr;column-gap:12px;align-items:center;text-align:left;margin:0;padding:22px 0 4px;background:none;box-shadow:none;border-radius:0}
+html[data-theme=hk] .cover::before,html[data-theme=hk] .me::before{display:none}
+html[data-theme=hk] .cover .logo{grid-row:span 2;width:52px;height:52px;margin:0;border-radius:16px;box-shadow:0 8px 24px rgba(255,79,163,.4)}
+html[data-theme=hk] .wordmark{font-size:31px;line-height:1;background:none;color:var(--tx);-webkit-text-fill-color:currentColor;padding:0;letter-spacing:-.015em;align-self:end}
+html[data-theme=hk] .wordmark b{background:linear-gradient(90deg,#ff5cb4,#c38bff);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+html[data-theme=hk] .cover .tagline{margin:5px 0 0;font-size:13px;align-self:start}
+html[data-theme=hk] .newbill{grid-column:1/-1;margin-top:16px;min-height:60px;border-radius:20px;font:500 21px/1.2 var(--sans)}
+html[data-theme=hk] .hello{display:flex;align-items:center;gap:10px;grid-column:1/-1;margin-top:14px}
+html[data-theme=hk] .sect h3,html[data-theme=hk] h2{font-weight:500}
+html[data-theme=hk] .brow{background:var(--panel);border:1px solid var(--rule);border-radius:18px;padding:12px 10px 12px 14px;margin-bottom:9px}
+html[data-theme=hk] .bdate{border-right-color:var(--rule)}
+html[data-theme=hk] .welcome ol{background:var(--panel);border:1px solid var(--rule);border-radius:18px;padding:2px 14px}
+html[data-theme=hk] .welcome li:last-child{border-bottom:0}
+html[data-theme=hk] .tabs{background:var(--panel);border:1px solid var(--rule);border-radius:16px;padding:4px;gap:4px;margin-bottom:12px}
+html[data-theme=hk] .tabs button{border-radius:12px;padding:9px}
+html[data-theme=hk] .tabs button.on{background:var(--foil);color:#fff;text-shadow:0 1px 2px rgba(80,0,60,.3)}
+html[data-theme=hk] .tabs button.on::after{display:none}
+html[data-theme=hk] .blk{background:var(--panel);border:1px solid var(--rule);border-radius:18px;padding:14px;margin-bottom:12px}
+html[data-theme=hk] .blk:last-child{border-bottom:1px solid var(--rule)}
+html[data-theme=hk] .pchip,html[data-theme=hk] .chip,html[data-theme=hk] .stepper{background:var(--panel2);border-color:transparent}
+html[data-theme=hk] .sel .pchip.on{background:color-mix(in srgb,var(--c,var(--brass)) 22%,var(--panel2))}
+html[data-theme=hk] .chip.fav{border-color:rgba(255,79,163,.45);color:var(--brass)}
+html[data-theme=hk] .seg{background:var(--panel2);border-color:transparent}
+html[data-theme=hk] .seg button.on{background:var(--brass);color:#fff;box-shadow:none}
+html[data-theme=hk] .icat{background:var(--panel2);border:0}
+html[data-theme=hk] .in{border-color:var(--rule)}
+html[data-theme=hk] .in:focus{border-color:transparent;box-shadow:0 0 0 2px var(--brass)}
+html[data-theme=hk] .rcpt{box-shadow:inset 0 0 0 3px #4a2a5e,0 0 40px rgba(255,79,163,.2);border-radius:20px 20px 0 0}
+html[data-theme=hk] .rc-total .big{color:#ff9ad5;font-weight:700;text-shadow:0 4px 0 #5b1670,0 0 30px rgba(255,79,163,.45)}
+html[data-theme=hk] .rc-logo{border-radius:11px}
+html[data-theme=hk] .me{border:1px solid var(--rule);box-shadow:0 0 32px rgba(255,79,163,.16)}
+html[data-theme=hk] .sheet{background:linear-gradient(180deg,#24133f,var(--panel) 240px);border:1px solid var(--rule);border-bottom:0}
+html[data-theme=hk] .grab{background:var(--rule)}
+html[data-theme=hk] .setblk{border-color:var(--rule)}
+html[data-theme=hk] .lrow{background:var(--panel);border:1px solid var(--rule);border-radius:16px;padding:10px 10px 10px 12px;margin-bottom:8px}
+html[data-theme=hk] .trow .arr{color:var(--brass)}
+html[data-theme=hk] .paystat{background:var(--panel2);border-color:transparent}
+html:not([data-theme=hk]) .lg-h,html[data-theme=hk] .lg-l{display:none!important}
+/* mimon (shown in the หาคนโดน theme only) */
+.hello{display:none}
+.mbtn{width:84px;height:84px;flex:none;filter:drop-shadow(0 10px 16px rgba(255,79,163,.35))}
+.mimon{display:block;width:100%;height:100%;overflow:visible;color:#ff70c4;transform-origin:50% 92%;animation:mbob 2.6s ease-in-out infinite}
+.mbtn.jump .mimon{animation:mjump .6s cubic-bezier(.3,1.6,.5,1)}
+@keyframes mbob{0%,100%{transform:none}50%{transform:translateY(-4px) scale(.98,1.03)}}
+@keyframes mjump{0%{transform:scale(1.12,.84)}40%{transform:translateY(-18px) scale(.92,1.08)}100%{transform:none}}
+.bubble{position:relative;flex:1;min-width:0;background:var(--panel2);border:1px solid var(--rule);border-radius:18px;padding:10px 14px;font-size:16px;line-height:1.35}
+.bubble::before{content:"";position:absolute;left:-7px;top:50%;width:12px;height:12px;background:var(--panel2);border-left:1px solid var(--rule);border-bottom:1px solid var(--rule);transform:translateY(-50%) rotate(45deg)}
+.bubble b{display:block;font:700 13px var(--display);color:var(--brass);letter-spacing:.06em}
 @media (min-width:600px){.sheet{border-radius:26px;margin-bottom:24px;border:1px solid var(--stitch)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -349,9 +426,11 @@ html[data-theme=light] .seg button.on{color:var(--brass-lo)}
 
 <section class="view" id="vHome">
   <section class="cover">
-    <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><use href="#logo"/></svg>
-    <h1 class="wordmark">หารกัน</h1>
+    <svg class="logo lg-l" viewBox="0 0 64 64" aria-hidden="true"><use href="#logo"/></svg>
+    <svg class="logo lg-h" viewBox="0 0 64 64" aria-hidden="true"><use href="#logoHK"/></svg>
+    <h1 class="wordmark">หาร<b>กัน</b></h1>
     <p class="tagline">บิลวงข้าว วงเหล้า หารให้ลงตัว</p>
+    <div class="hello"><button class="mbtn" data-act="mimon" aria-label="มิมอน มาสคอตของแอป"><svg class="mimon" viewBox="0 0 120 120" aria-hidden="true"><use href="#mimon"/></svg></button><div class="bubble"><b>mimon</b><span id="mimonSay">วันนี้ใครจ่าย?</span></div></div>
     <button class="newbill" data-act="newBill"><span class="ic" id="icNew"></span>เปิดบิลใหม่</button>
   </section>
   <div id="homeList"></div>
@@ -418,11 +497,35 @@ html[data-theme=light] .seg button.on{color:var(--brass-lo)}
     <g fill="none" stroke="url(#lgFoil)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 25h20v18.5a4 4 0 0 1-4 4H23a4 4 0 0 1-4-4z"/><path d="M39 29h3.5a4 4 0 0 1 4 4v5a4 4 0 0 1-4 4H39"/><path d="M19 25c0-3 2.2-5 5-5 1-2 3-3 5-3s4 1 5 3c2.8 0 5 2 5 5"/></g>
     <g fill="url(#lgFoil)"><circle cx="29" cy="31.3" r="1.9"/><rect x="23" y="34.9" width="12" height="2.6" rx="1.3"/><circle cx="29" cy="41.1" r="1.9"/></g>
   </symbol>
+  <symbol id="logoHK" viewBox="0 0 64 64">
+    <defs><linearGradient id="lgHK" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff5cb4"/><stop offset="1" stop-color="#8b4dff"/></linearGradient></defs>
+    <rect width="64" height="64" rx="18" fill="url(#lgHK)"/>
+    <path d="M19 25h20v18.5a4 4 0 0 1-4 4H23a4 4 0 0 1-4-4z" fill="#fff" fill-opacity=".2"/>
+    <g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M19 25h20v18.5a4 4 0 0 1-4 4H23a4 4 0 0 1-4-4z"/><path d="M39 29h3.5a4 4 0 0 1 4 4v5a4 4 0 0 1-4 4H39"/></g>
+    <path d="M17.5 26c0-3.6 2.6-6.2 6-6.2 1.2-2.4 3.4-3.8 5.5-3.8s4.3 1.4 5.5 3.8c3.4 0 6 2.6 6 6.2z" fill="#fff"/>
+    <g fill="#fff"><circle cx="29" cy="31.6" r="2"/><rect x="22.8" y="35.2" width="12.4" height="2.8" rx="1.4"/><circle cx="29" cy="41.6" r="2"/></g>
+  </symbol>
+<linearGradient id="mmShade" x1="0" y1="0" x2="0" y2="1"><stop offset=".45" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#3a0050" stop-opacity=".32"/></linearGradient>
+<symbol id="mimon" viewBox="0 0 120 120">
+<ellipse cx="60" cy="112" rx="30" ry="4.5" fill="#000" opacity=".22"/>
+<ellipse cx="44" cy="104" rx="10" ry="6" fill="currentColor"/><ellipse cx="76" cy="104" rx="10" ry="6" fill="currentColor"/>
+<path d="M37 34L31 13Q30 8.5 34 11L51 26Z" fill="#ffe3f3"/><path d="M83 34L89 13Q90 8.5 86 11L69 26Z" fill="#ffe3f3"/>
+<ellipse cx="18" cy="72" rx="7" ry="10" fill="currentColor" transform="rotate(-20 18 72)"/><ellipse cx="102" cy="72" rx="7" ry="10" fill="currentColor" transform="rotate(20 102 72)"/>
+<path d="M60 20C88 20 103 42 103 68C103 93 86 106 60 106C34 106 17 93 17 68C17 42 32 20 60 20Z" fill="currentColor"/><path d="M60 20C88 20 103 42 103 68C103 93 86 106 60 106C34 106 17 93 17 68C17 42 32 20 60 20Z" fill="url(#mmShade)"/>
+<ellipse cx="60" cy="85" rx="25" ry="16" fill="#fff" opacity=".16"/>
+<ellipse cx="38" cy="38" rx="9" ry="5.5" fill="#fff" opacity=".42" transform="rotate(-35 38 38)"/>
+<circle cx="45" cy="60" r="11.5" fill="#fff"/><circle cx="75" cy="60" r="11.5" fill="#fff"/>
+<circle cx="46.5" cy="62" r="7" fill="#2a1438"/><circle cx="76.5" cy="62" r="7" fill="#2a1438"/>
+<circle cx="43.6" cy="58.6" r="2.6" fill="#fff"/><circle cx="73.6" cy="58.6" r="2.6" fill="#fff"/>
+<ellipse cx="31" cy="76" rx="6" ry="3.5" fill="#ff2f7d" opacity=".42"/><ellipse cx="89" cy="76" rx="6" ry="3.5" fill="#ff2f7d" opacity=".42"/>
+<path d="M52 77Q60 85 68 77" fill="none" stroke="#2a1438" stroke-width="3.2" stroke-linecap="round"/><path d="M62.6 80.6l2.2 4.6 2.4-5.7z" fill="#fff"/>
+
+</symbol>
 </svg>
 
 <script>
 'use strict';
-const APP_VERSION='1.1';
+const APP_VERSION='1.2';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-3);
@@ -475,17 +578,16 @@ const S={
   menu:store.get('menu',null)||SEED_MENU.map(([name,price,cat,fav])=>({id:uid(),name,price,cat,fav:!!fav,n:0})),
   people:store.get('people',[]),
   groups:store.get('groups',[]),
-  set:Object.assign({round:'1',svc:0,vat:0,theme:'dark'},store.get('set',{}))
+  set:Object.assign({round:'1',svc:0,vat:0,theme:'hk'},store.get('set',{}))
 };
-if(!S.set.look2){S.set.look2=1;if(S.set.theme==='auto')S.set.theme='dark'}
+if(!S.set.look3){S.set.look2=S.set.look3=1;if(S.set.theme==='auto'||S.set.theme==='dark')S.set.theme='hk'}
 let saveT=0;
 function saveAll(){clearTimeout(saveT);store.set('bills',S.bills);store.set('menu',S.menu);store.set('people',S.people);store.set('groups',S.groups);store.set('set',S.set)}
 function saveSoon(){clearTimeout(saveT);saveT=setTimeout(saveAll,250)}
 addEventListener('pagehide',saveAll);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')saveAll()});
-function applyTheme(){document.documentElement.dataset.theme=S.set.theme||'auto';
-  const light=S.set.theme==='light'||(S.set.theme==='auto'&&matchMedia('(prefers-color-scheme: light)').matches);
-  document.querySelector('meta[name=theme-color]').content=light?'#e5e9e0':'#0d1c17'}
+function applyTheme(){const t=['hk','dark','light'].includes(S.set.theme)?S.set.theme:'hk';document.documentElement.dataset.theme=t;
+  document.querySelector('meta[name=theme-color]').content={hk:'#13091f',dark:'#0d1c17',light:'#e5e9e0'}[t]}
 applyTheme();matchMedia('(prefers-color-scheme: light)').addEventListener?.('change',applyTheme);
 
 /* ---------- people helpers ---------- */
@@ -790,7 +892,7 @@ function sumHTML(b,r,{ro=false,me=null}={}){
       ${sub?`<small class="rp-sub">${sub}</small>`:''}
       <div class="pdet" id="pd-${p.id}" hidden>${det||'<div>ไม่ได้หารรายการไหน</div>'}${Math.abs(adj)>=1?`<div class="ld"><span>ส่วนลด ค่าบริการ VAT</span><i></i><b>${adj>0?'+':'−'}${money(Math.abs(adj))}</b></div>`:''}</div></div>`}).join('');
   h+=`<div class="rcpt${rcAnim?' enter':''}">
-    <div class="rc-head"><svg class="rc-logo" viewBox="0 0 64 64" aria-hidden="true"><use href="#logo"/></svg><b>${esc(b.title)}</b><small>${esc(fmtDateLong(b.date))}</small></div>
+    <div class="rc-head"><svg class="rc-logo lg-l" viewBox="0 0 64 64" aria-hidden="true"><use href="#logo"/></svg><svg class="rc-logo lg-h" viewBox="0 0 64 64" aria-hidden="true"><use href="#logoHK"/></svg><b>${esc(b.title)}</b><small>${esc(fmtDateLong(b.date))}</small></div>
     <div class="rc-total"><small>ยอดรวม (บาท)</small><span class="big">${money(r.grandS)}</span>${+b.vat===2?'<small>ราคารวม VAT แล้ว</small>':''}</div>
     <div class="rc-lines">${lines.map(([a,v])=>`<div class="ld"><span>${a}</span><i></i><b>${v}</b></div>`).join('')}</div>
     <div class="rc-people">${ppl}</div>
@@ -1031,7 +1133,7 @@ function renderSet(){const s=S.set;
       <div class="setrow"><span>ค่าบริการ</span>${seg('svc',[[0,'ไม่มี'],[10,'10%']])}</div>
       <div class="setrow"><span>VAT</span>${seg('vat',[[0,'ไม่มี'],[1,'+7%'],[2,'รวมแล้ว']])}</div></div>
     <div class="sect"><h3>หน้าตา</h3></div>
-    <div class="setblk"><div class="setrow"><span>ธีม</span>${seg('theme',[['dark','หนังเขียว'],['light','ลินิน'],['auto','ตามเครื่อง']])}</div></div>
+    <div class="setblk"><div class="setrow"><span>ธีม</span>${seg('theme',[['hk','หาคนโดน'],['dark','หนังเขียว'],['light','ลินิน']])}</div></div>
     <div class="sect"><h3>แชร์ & ติดตั้ง</h3></div>
     <div class="setblk"><div class="setrow click" data-act="appQR"><span>QR code ของแอป<small>ให้เพื่อนสแกนไปใช้ด้วย</small></span><span class="ic">${IC.qr}</span></div>
       <div class="setrow"><span>ติดตั้งเป็นแอปบน iPhone<small>เปิดใน Safari → ปุ่มแชร์ → เพิ่มไปยังหน้าจอโฮม</small></span></div></div>
@@ -1085,6 +1187,8 @@ const ACT={
   grpEdit:el=>grpSheet(el.dataset.id),
   setv:el=>{const k=el.dataset.k,v=el.dataset.v;S.set[k]=k==='round'||k==='theme'?v:+v;saveSoon();if(k==='theme')applyTheme();renderSet()},
   appQR:()=>appQR(),
+  mimon:el=>{const L=['วันนี้ใครจ่าย?','มาช้าก็หารน้อยลงได้นะ','แตะเมนูโปรด เพิ่มเบียร์ได้ไว','ไม่ดื่ม ไม่ต้องหารค่าเหล้า','อย่าลืมติ๊กว่าโอนแล้ว','แชร์ QR ให้เพื่อนสแกนจ่ายเลย','จ่ายก่อนหลายคนก็ได้ เดี๋ยวคิดให้'],s=$('mimonSay');
+    let t;do{t=L[Math.floor(Math.random()*L.length)]}while(t===s.textContent&&L.length>1);s.textContent=t;el.classList.remove('jump');void el.offsetWidth;el.classList.add('jump')},
   checkVer:()=>window.checkVer?.(true),
   exportData:()=>{const blob=new Blob([JSON.stringify({app:'harnkan',v:APP_VERSION,at:new Date().toISOString(),bills:S.bills,menu:S.menu,people:S.people,groups:S.groups,set:S.set},null,1)],{type:'application/json'});
     const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`harnkan-backup-${isoDate(new Date())}.json`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)},
