@@ -1,0 +1,17 @@
+{
+  "name": "หารกัน",
+  "short_name": "หารกัน",
+  "description": "หารค่าข้าว ค่าเหล้าเบียร์ ในวงเพื่อน",
+  "lang": "th",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#120f15",
+  "theme_color": "#120f15",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
